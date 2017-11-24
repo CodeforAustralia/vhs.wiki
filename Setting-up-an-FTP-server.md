@@ -37,7 +37,7 @@ Finally exit the ssh session:-
 
 `exit`
 
-**"Recipe"**
+**Recipe**
 
 1. Install the vsftpd FTP Server, it comes as an apt package in Ubuntu. Log in via ssh to your AWS EC2 instance as the root user, ubuntu (as in the previous step)  and install the package:-
 
@@ -49,7 +49,9 @@ Finally exit the ssh session:-
 `sudo vi /etc/vsftpd.conf`
 
 Now uncomment the following lines:
+
 `write_enable=YES`
+
 `local_umask=022`
 
 This effectively sets your permissions to 775 i.e. gives your user and root total permissions and read and execute (but not write) to public. (Remember that umask and final permissions need to add up to 777. Since you want to set 775 permissions, you need 777 - 775 = 002 as umask.)
@@ -65,7 +67,7 @@ and uncomment one line and add a line to give:-
 
 `allow_writeable_chroot=YES`
 
-As the blog post states this effectively ”keeps FTP users confined to their home directory tree.”
+As the blog post states, this effectively ”keeps FTP users confined to their home directory tree.”
 
 4. Now restart the FTP server
 
