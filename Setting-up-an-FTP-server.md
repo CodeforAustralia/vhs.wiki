@@ -48,7 +48,7 @@ exit
 
 **Recipe**
 
-1\. Install the vsftpd FTP Server, it comes as an apt package in Ubuntu. Log in via ssh to your AWS EC2 instance as the root user, ubuntu (as in the previous step)  and install the package:-
+1\. Install the vsftpd FTP Server, it comes as an apt package in Ubuntu. Log in via ssh to your AWS EC2 instance as the root user, _**ubuntu**_ (as in the previous step)  and install the package:-
 
 ```{r, engine='bash', count_lines}
 sudo apt-get update
@@ -146,7 +146,7 @@ sudo chmod 755 /home/batchmail/ftp/incoming`
 
 8\. Download the private key and try and sftp in as the _**batchmail**_ user:-
 
-a) download the .pem file by using your ubuntu user first (this is the same sftp login you had in Step 3):-
+a) download the .pem file by using your _**ubuntu**_ user first (this is the same sftp login you had in Step 3):-
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
