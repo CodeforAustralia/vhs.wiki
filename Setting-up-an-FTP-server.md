@@ -138,6 +138,7 @@ sudo chmod 755 /home/batchmail/ftp/incoming`
 ```
 
 8. Download the private key and try and sftp in as the _**batchmail**_ user:-
+
 a) download the .pem file by using your ubuntu user first (this is the same sftp login you had in Step 3):-
 
 ```{r, engine='bash', count_lines}
