@@ -44,7 +44,7 @@ Finally exit the ssh session:-
 ```{r, engine='bash', count_lines}
 exit
 ```
-![screen snapshot](https://vhstesting.com/blog/images/blog-001-001.png)
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-004.png)
 
 **Recipe**
 
