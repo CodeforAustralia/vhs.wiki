@@ -106,12 +106,16 @@ On the remote machine:-
 7. Following this guide:  
 [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04) create a directory for the new user to have as an ftp directory:-
 
-`sudo mkdir /home/batchmail/ftp`
-`sudo chown nobody:nogroup /home/batchmail/ftp`
-`sudo chmod 555 /home/batchmail/ftp`
-`sudo mkdir /home/batchmail/ftp/incoming`
-`sudo chown batchmail:batchmail /home/batchmail/ftp/incoming`
-`sudo chmod 755 /home/batchmail/ftp/incoming`
+`sudo mkdir /home/batchmail/ftp  
+
+sudo chown nobody:nogroup /home/batchmail/ftp  
+
+sudo chmod 555 /home/batchmail/ftp  
+sudo mkdir /home/batchmail/ftp/incoming  
+
+sudo chown batchmail:batchmail /home/batchmail/ftp/incoming  
+
+sudo chmod 755 /home/batchmail/ftp/incoming`
 
 
 8. Download the private key and try and sftp in as the _**batchmail**_ user:-
@@ -121,12 +125,17 @@ a) download the .pem file by using your ubuntu user first (this is the same sftp
 
 at the sftp prompt:-
 
-`get batchmail.pem`
-`rm batchmail.pem`
-`exit`
+`get batchmail.pem`  
+
+`rm batchmail.pem`  
+
+`exit`  
+
 
 b) Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
-`sudo chmod 400  batchmail.pem`
+
+`sudo chmod 400  batchmail.pem`  
+
 `sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com`
 
 
