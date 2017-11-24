@@ -1,6 +1,6 @@
 **27th of September, 2017**
 
-Today we needed to run a bash script that updated a mysql database. Obviously we could not introduce the username and password into the source code (especially as it’s hosted in a git repo on github.) What to do?
+Today we needed to run a bash script that updated a MySQL database. Obviously we could not introduce the username and password into the source code (especially as it’s hosted in a git repo on github.) What to do?
 
 Well, mysql has a configuration file **_my.cnf_** where you can configure a default login for mysql client of any sort, including command line (which is what we want.) 
 
