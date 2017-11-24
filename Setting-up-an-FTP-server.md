@@ -68,7 +68,7 @@ write_enable=YES
 local_umask=022
 ```
 
-This effectively sets your permissions to 775 i.e. gives your user and root total permissions and read and execute (but not write) to public. (Remember that umask and final permissions need to add up to 777. Since you want to set 775 permissions, you need 777 - 775 = 002 as umask.)
+This effectively sets your permissions to 755 i.e. gives only root total permissions and read and execute (but not write) to other users including public. (Remember that umask and final permissions need to add up to 777. Since you want to set 775 permissions, you need 777 - 755 = 022 as umask.)
 
 3\. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
 edit _**/etc/vsftpd.conf**_ file:- 
