@@ -44,6 +44,7 @@ Finally exit the ssh session:-
 ```{r, engine='bash', count_lines}
 exit
 ```
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-001.png)
 
 **Recipe**
 
@@ -102,6 +103,7 @@ e.g. again using the private key for the _**ubuntu**_ user in a file your local 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
 ```
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
 
 6\. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
 
@@ -109,6 +111,11 @@ On the remote machine:-
 
 ```{r, engine='bash', count_lines}
 sudo adduser batchmail
+```
+
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-003.png)
+
+```{r, engine='bash', count_lines}
 # Generate key and move public key to .ssh/authorized_keys
 sudo cd /home/batchmail
 sudo ssh-keygen -f batchmail
@@ -159,6 +166,7 @@ b) Now you are back in your local environment. Try to use the private key you ju
 sudo chmod 400  batchmail.pem
 sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
 ```
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-004.png)
 
 Hopefully you have succeeded at the first try.
 
