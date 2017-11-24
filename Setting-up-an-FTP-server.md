@@ -137,9 +137,9 @@ sudo chown batchmail:batchmail /home/batchmail/ftp/incoming
 sudo chmod 755 /home/batchmail/ftp/incoming`
 ```
 
-8. Download the private key and try and sftp in as the _**batchmail**_ user:-
+8\. Download the private key and try and sftp in as the _**batchmail**_ user:-
 
-a) download the .pem file by using your ubuntu user first (this is the same sftp login you had in Step 3):-
+8 a) download the .pem file by using your ubuntu user first (this is the same sftp login you had in Step 3):-
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
@@ -153,7 +153,7 @@ rm batchmail.pem
 exit
 ```
 
-b) Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
+8 b) Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
 
 ```{r, engine='bash', count_lines}
 sudo chmod 400  batchmail.pem
