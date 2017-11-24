@@ -42,6 +42,7 @@ Finally exit the ssh session:-
 1. Install the vsftpd FTP Server, it comes as an apt package in Ubuntu. Log in via ssh to your AWS EC2 instance as the root user, ubuntu (as in the previous step)  and install the package:-
 
 `sudo apt-get update`
+
 `sudo apt-get install vsftpd`
 
 2. Following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host) edit _**/etc/vsftpd.conf**_ file
@@ -89,18 +90,27 @@ On the remote machine:-
 
 
 `# Generate key and move public key to .ssh/authorized_keys`
+
 `sudo cd /home/batchmail`
+
 `sudo ssh-keygen -f batchmail`
+
 `sudo mkdir .ssh`
+
 `sudo mv batchmail.pub .ssh/authorized_keys `
 
 `# Change ownership and permissions`
+
 `sudo chmod 700 .ssh`
+
 `sudo chmod 600 .ssh/authorized_keys`
+
 `sudo chown batchmail:batchmail .ssh`
+
 `sudo chown batchmail:batchmail .ssh/authorized_keys`
 
 `# Now move the private key to somewhere where you can download it`
+
 `mv batchmail /home/ubuntu/batchmail.pem`
 
 7. Following this guide:  
