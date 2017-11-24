@@ -166,7 +166,7 @@ b) Now you are back in your local environment. Try to use the private key you ju
 sudo chmod 400  batchmail.pem
 sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
 ```
-![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-001.png)
 
 Hopefully you have succeeded at the first try.
 
