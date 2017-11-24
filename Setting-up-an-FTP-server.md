@@ -70,9 +70,11 @@ local_umask=022
 This effectively sets your permissions to 775 i.e. gives your user and root total permissions and read and execute (but not write) to public. (Remember that umask and final permissions need to add up to 777. Since you want to set 775 permissions, you need 777 - 775 = 002 as umask.)
 
 3. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
-edit /etc/vsftpd.conf file:- 
+edit _**/etc/vsftpd.conf**_ file:- 
 
-`sudo vi /etc/vsftpd.conf`
+```{r, engine='bash', count_lines}
+sudo vi /etc/vsftpd.conf
+```
 
 and uncomment one line and add a line to give:-
 
@@ -85,15 +87,21 @@ As the blog post states, this effectively ”keeps FTP users confined to their h
 
 4. Now restart the FTP server
 
-`sudo service vsftpd restart`
+```{r, engine='bash', count_lines}
+sudo service vsftpd restart
+```
 
 5. At this point, let’s make sure you can sftp to the EC2 instance from your local machine. Initially you can use your root user _**ubuntu**_ to test this. As you are able to ssh to the EC2 instance with your _**ubuntu**_ user,  it means port 22 (also the default port for sftp) is already open and you have a private key to log in with.
 
-`sftp -o IdentityFile=<login.pem> ubuntu@<your_machine>`
+```{r, engine='bash', count_lines}
+sftp -o IdentityFile=<login.pem> ubuntu@<your_machine>
+```
 
 e.g. again using the private key for the _**ubuntu**_ user in a file your local machine called _**private-key.pem**_ and your AWS EC2 instance being _**ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com**_
 
-`sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com`
+```{r, engine='bash', count_lines}
+sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+```
 
 6. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
 
@@ -120,38 +128,36 @@ mv batchmail /home/ubuntu/batchmail.pem
 7. Following this guide:  
 [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04) create a directory for the new user to have as an ftp directory:-
 
-`sudo mkdir /home/batchmail/ftp  
-
+```{r, engine='bash', count_lines}
+sudo mkdir /home/batchmail/ftp  
 sudo chown nobody:nogroup /home/batchmail/ftp  
-
 sudo chmod 555 /home/batchmail/ftp  
 sudo mkdir /home/batchmail/ftp/incoming  
-
 sudo chown batchmail:batchmail /home/batchmail/ftp/incoming  
-
 sudo chmod 755 /home/batchmail/ftp/incoming`
-
+```
 
 8. Download the private key and try and sftp in as the _**batchmail**_ user:-
 a) download the .pem file by using your ubuntu user first (this is the same sftp login you had in Step 3):-
 
-`sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com`
+```{r, engine='bash', count_lines}
+sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+```
 
 at the sftp prompt:-
 
-`get batchmail.pem`  
-
-`rm batchmail.pem`  
-
-`exit`  
-
+```{r, engine='bash', count_lines}
+get batchmail.pem
+rm batchmail.pem 
+exit
+```
 
 b) Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
 
-`sudo chmod 400  batchmail.pem`  
-
-`sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com`
-
+```{r, engine='bash', count_lines}
+sudo chmod 400  batchmail.pem
+sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+```
 
 Hopefully you have succeeded at the first try.
 
