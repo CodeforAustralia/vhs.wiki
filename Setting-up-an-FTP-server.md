@@ -103,7 +103,7 @@ e.g. again using the private key for the _**ubuntu**_ user in a file your local 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
 ```
-![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
+![screen snapshot](https://vhstesting.com/blog/images/blog-001-001.png)
 
 6\. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
 
