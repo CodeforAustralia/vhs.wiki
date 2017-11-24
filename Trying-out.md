@@ -51,4 +51,4 @@ $
 ```
 
 We found the following helpful:-
-https://stackoverflow.com/questions/2482234/how-to-know-mysql-my-cnf-location
+[https://stackoverflow.com/questions/2482234/how-to-know-mysql-my-cnf-location](https://stackoverflow.com/questions/2482234/how-to-know-mysql-my-cnf-location)
