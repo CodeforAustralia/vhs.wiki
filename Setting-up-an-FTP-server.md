@@ -27,7 +27,7 @@ Try and ssh in to your machine to verify that you have the prerequisites:-
 
 To get the TCP/IP address of your host use
 
-`hostname –i`
+``hostname –i``
 
 You may just want to see the public domain of your remote machine again:-
 
