@@ -23,19 +23,27 @@ Make sure you have:-
 
 Try and ssh in to your machine to verify that you have the prerequisites:-
 
-```ssh -i private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com ```
+```{r, engine='bash', count_lines}
+ssh -i private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com 
+```
 
 To get the TCP/IP address of your host use
 
-```hostname –i```
+```{r, engine='bash', count_lines}
+hostname –i
+```
 
 You may just want to see the public domain of your remote machine again:-
 
-`curl http://169.254.169.254/latest/meta-data/public-hostname`
+```{r, engine='bash', count_lines}
+curl http://169.254.169.254/latest/meta-data/public-hostname
+```
 
 Finally exit the ssh session:-
 
-`exit`
+```{r, engine='bash', count_lines}
+exit
+```
 
 **Recipe**
 
@@ -56,7 +64,8 @@ Now uncomment the following lines:
 
 ```{r, engine='bash', count_lines}
 write_enable=YES
-local_umask=022`
+local_umask=022
+```
 
 This effectively sets your permissions to 775 i.e. gives your user and root total permissions and read and execute (but not write) to public. (Remember that umask and final permissions need to add up to 777. Since you want to set 775 permissions, you need 777 - 775 = 002 as umask.)
 
