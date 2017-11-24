@@ -41,30 +41,36 @@ Finally exit the ssh session:-
 
 1. Install the vsftpd FTP Server, it comes as an apt package in Ubuntu. Log in via ssh to your AWS EC2 instance as the root user, ubuntu (as in the previous step)  and install the package:-
 
-``sudo apt-get update<br/>
-sudo apt-get install vsftpd``
+```{r, engine='bash', count_lines}
+sudo apt-get update
+sudo apt-get install vsftpd
+```
 
 2. Following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host) edit _**/etc/vsftpd.conf**_ file
  
-```sudo vi /etc/vsftpd.conf```
+```{r, engine='bash', count_lines}
+sudo vi /etc/vsftpd.conf
+```
 
 Now uncomment the following lines:
 
-```write_enable=YES```
-
-```local_umask=022```
+```{r, engine='bash', count_lines}
+write_enable=YES
+local_umask=022`
 
 This effectively sets your permissions to 775 i.e. gives your user and root total permissions and read and execute (but not write) to public. (Remember that umask and final permissions need to add up to 777. Since you want to set 775 permissions, you need 777 - 775 = 002 as umask.)
 
 3. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
 edit /etc/vsftpd.conf file:- 
 
-```sudo vi /etc/vsftpd.conf```
+`sudo vi /etc/vsftpd.conf`
 
 and uncomment one line and add a line to give:-
 
-```chroot_local_user=YES
-allow_writeable_chroot=YES```
+```{r, engine='bash', count_lines}
+chroot_local_user=YES
+allow_writeable_chroot=YES
+```
 
 As the blog post states, this effectively ”keeps FTP users confined to their home directory tree.”
 
@@ -84,32 +90,23 @@ e.g. again using the private key for the _**ubuntu**_ user in a file your local 
 
 On the remote machine:-
 
-`sudo adduser batchmail`
+```{r, engine='bash', count_lines}
+sudo adduser batchmail
+# Generate key and move public key to .ssh/authorized_keys
+sudo cd /home/batchmail
+sudo ssh-keygen -f batchmail
+sudo mkdir .ssh
+sudo mv batchmail.pub .ssh/authorized_keys
 
+# Change ownership and permissions
+sudo chmod 700 .ssh
+sudo chmod 600 .ssh/authorized_keys
+sudo chown batchmail:batchmail .ssh
+sudo chown batchmail:batchmail .ssh/authorized_keys`
 
-`# Generate key and move public key to .ssh/authorized_keys`
-
-`sudo cd /home/batchmail`
-
-`sudo ssh-keygen -f batchmail`
-
-`sudo mkdir .ssh`
-
-`sudo mv batchmail.pub .ssh/authorized_keys `
-
-`# Change ownership and permissions`
-
-`sudo chmod 700 .ssh`
-
-`sudo chmod 600 .ssh/authorized_keys`
-
-`sudo chown batchmail:batchmail .ssh`
-
-`sudo chown batchmail:batchmail .ssh/authorized_keys`
-
-`# Now move the private key to somewhere where you can download it`
-
-`mv batchmail /home/ubuntu/batchmail.pem`
+# Now move the private key to somewhere where you can download it
+mv batchmail /home/ubuntu/batchmail.pem
+```
 
 7. Following this guide:  
 [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04) create a directory for the new user to have as an ftp directory:-
