@@ -19,10 +19,10 @@ lrwxrwxrwx 1 root root 20 Sep 10 10:13 /etc/alternatives/my.cnf -> /etc/mysql/my
 $ sudo vim /etc/mysql/mysql.cnf
 ```
 
-2. Now add the following for your default login at the command line:-
+2. Now add the following for your default login:-
 
 ```{r, engine='bash', count_lines}
-[mysql]
+[client]
 user=<your_database_user_name>
 password=<your_secure_password>
 ```
