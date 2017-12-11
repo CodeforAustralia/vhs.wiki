@@ -111,13 +111,13 @@ It does not matter what password you give the user, we are going to delete it on
 5a\. As the first step, change into  _**batchmail**_\'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
 
 ```{r, engine='bash', count_lines}
-sudo cd /home/batchmail
+cd /home/batchmail
 ```
 5b\. Generate the new key
 
 ```{r, engine='bash', count_lines}
 # Generate key and move public key to .ssh/authorized_keys
-sudo cd /home/batchmail
+cd /home/batchmail
 sudo ssh-keygen -f batchmail
 sudo mkdir .ssh
 sudo mv batchmail.pub .ssh/authorized_keys
