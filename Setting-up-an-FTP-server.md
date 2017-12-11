@@ -27,24 +27,12 @@ Try and ssh in to your machine to verify that you have the prerequisites:-
 ssh -i private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com 
 ```
 
-To get the TCP/IP address of your host use
-
-```{r, engine='bash', count_lines}
-hostname –i
-```
-
-You may just want to see the public domain of your remote machine again:-
-
-```{r, engine='bash', count_lines}
-curl http://169.254.169.254/latest/meta-data/public-hostname
-```
-
-Finally exit the ssh session:-
+Now exit the ssh session to get back to your local machine:-
 
 ```{r, engine='bash', count_lines}
 exit
 ```
-![screen snapshot](https://vhstesting.com/blog/images/blog-001-004.png)
+![screen snapshot](https://github.com/CodeforAustralia/vhs/blob/master/public/blog/images/blog-001-005.png)
 
 **Recipe**
 
@@ -55,7 +43,9 @@ sudo apt-get update
 sudo apt-get install vsftpd
 ```
 
-2\. Following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host) edit _**/etc/vsftpd.conf**_ file
+2\. The next three steps are given here as a precautionary measure for users who will use ftp (but at this stage you are not even allowing traffic over port 21... so it's a measure to take now in case you ever do decide to let users ftp in.) This procedure effectively ”keeps FTP users confined to their home directory tree” as one blog states  ([http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)) or keeps the users in a chroot jail (see [https://en.wikipedia.org/wiki/Chroot](https://en.wikipedia.org/wiki/Chroot))
+
+2a\. Following this guide: [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host) edit _**/etc/vsftpd.conf**_ file
  
 ```{r, engine='bash', count_lines}
 sudo vi /etc/vsftpd.conf
@@ -70,7 +60,7 @@ local_umask=022
 
 This effectively sets your permissions to 755 i.e. gives only root total permissions and read and execute (but not write) to other users including public. (Remember that umask and final permissions need to add up to 777. Since you want to set 755 permissions, you need 777 - 755 = 022 as umask.)
 
-3\. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
+2b\. Again, following this guide:  [http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host](http://gabrielmagana.com/2014/11/installing-ftp-server-vsftpd-on-an-amazon-ec2-ubuntu-14-04-host)
 edit _**/etc/vsftpd.conf**_ file:- 
 
 ```{r, engine='bash', count_lines}
@@ -84,15 +74,13 @@ chroot_local_user=YES
 allow_writeable_chroot=YES
 ```
 
-As the blog post states, this effectively ”keeps FTP users confined to their home directory tree.”
-
-4\. Now restart the FTP server
+2c\. Now restart the FTP server
 
 ```{r, engine='bash', count_lines}
 sudo service vsftpd restart
 ```
 
-5\. At this point, let’s make sure you can sftp to the EC2 instance from your local machine. Initially you can use your root user _**ubuntu**_ to test this. As you are able to ssh to the EC2 instance with your _**ubuntu**_ user,  it means port 22 (also the default port for sftp) is already open and you have a private key to log in with.
+3\. At this point, let’s make sure you can sftp to the EC2 instance from your local machine. Initially you can use your root user _**ubuntu**_ to test this. As you are able to ssh to the EC2 instance with your _**ubuntu**_ user,  it means port 22 (also the default port for sftp) is already open and you have a private key to log in with.
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=<login.pem> ubuntu@<your_machine>
@@ -103,9 +91,10 @@ e.g. again using the private key for the _**ubuntu**_ user in a file your local 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
 ```
-![screen snapshot](https://vhstesting.com/blog/images/blog-001-001.png)
+![screen snapshot](https://github.com/CodeforAustralia/vhs/blob/master/public/blog/images/blog-001-001.png)
 
-6\. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
+
+4\. Once you have made sure that you can sftp as the root user, exit and re-establish an ssh connection as that user. It is time to create a new user on the EC2 instance. In this example we are going to create a user called _**batchmail**_. 
 
 On the remote machine:-
 
@@ -114,6 +103,17 @@ sudo adduser batchmail
 ```
 
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-003.png)
+
+It does not matter what password you give the user, we are going to delete it once we have generated an RSA 2048 bit key for the _**batchmail**_ user.
+
+5\.Now let's generate a new key for the _**batchmail**_ user to log in with. 
+
+5a\. As the first step, change into  _**batchmail**_\'s home directory. **Please note this step is important** otherwise you risk overwriting the SSH keys for the user you are currently logged in as. 
+
+```{r, engine='bash', count_lines}
+sudo cd /home/batchmail
+```
+5b\. Generate the new key
 
 ```{r, engine='bash', count_lines}
 # Generate key and move public key to .ssh/authorized_keys
@@ -129,24 +129,17 @@ sudo chown batchmail:batchmail .ssh
 sudo chown batchmail:batchmail .ssh/authorized_keys`
 
 # Now move the private key to somewhere where you can download it
-mv batchmail /home/ubuntu/batchmail.pem
+sudo mv batchmail /home/ubuntu/batchmail.pem
 ```
 
-7\. Following this guide:  
-[https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04) create a directory for the new user to have as an ftp directory:-
-
+5c\. Delete the password for the _**batchmail**_ user
 ```{r, engine='bash', count_lines}
-sudo mkdir /home/batchmail/ftp  
-sudo chown nobody:nogroup /home/batchmail/ftp  
-sudo chmod 555 /home/batchmail/ftp  
-sudo mkdir /home/batchmail/ftp/incoming  
-sudo chown batchmail:batchmail /home/batchmail/ftp/incoming  
-sudo chmod 755 /home/batchmail/ftp/incoming`
+passwd -d batchmail2
 ```
 
-8\. Download the private key and try and sftp in as the _**batchmail**_ user:-
+6\. Download the private key and try to sftp in as the _**batchmail**_ user:-
 
-a) download the .pem file by using your _**ubuntu**_ user first (this is the same sftp login you had in Step 3):-
+6a\. download the .pem file by using your _**ubuntu**_ user first:-
 
 ```{r, engine='bash', count_lines}
 sftp -o IdentityFile=private-key.pem ubuntu@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
@@ -160,7 +153,7 @@ rm batchmail.pem
 exit
 ```
 
-b) Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
+6b\. Now you are back in your local environment. Try to use the private key you just downloaded to sftp as the _**batchmail**_ user:-
 
 ```{r, engine='bash', count_lines}
 sudo chmod 400  batchmail.pem
@@ -168,8 +161,66 @@ sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.co
 ```
 ![screen snapshot](https://vhstesting.com/blog/images/blog-001-002.png)
 
-Hopefully you have succeeded at the first try.
+7\. Finally you also need to put _**batchmail**_ user in chroot jail and disallow ssh. 
+
+7a\. Following these tutorials:-
+[https://www.tecmint.com/restrict-sftp-user-home-directories-using-chroot/](https://www.tecmint.com/restrict-sftp-user-home-directories-using-chroot/) and
+[https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-enable-sftp-without-shell-access-on-ubuntu-16-04), add the following lines _**to /etc/ssh/sshd_config**_
+
+```{r, engine='bash', count_lines}
+# Set up chroot jail for batchmail sftp user
+Match User batchmail
+    ChrootDirectory %h
+    X11Forwarding no
+    AllowTcpForwarding no
+    ForceCommand internal-sftp
+    PasswordAuthentication yes
+    PermitTunnel no
+    AllowAgentForwarding no
+```
+and restart the ssh deamon
+
+```{r, engine='bash', count_lines}
+sudo systemctl restart sshd
+``` 
+then exit
+
+```{r, engine='bash', count_lines}
+exit
+``` 
+7b\. You are now back to your local machine, try to sftp in as the _**batchmail**_ user again
+```{r, engine='bash', count_lines}
+sftp -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+``` 
+7c\. Check out what you can see in the root directory.
+```{r, engine='bash', count_lines}
+pwd
+ls -l
+``` 
+At the changed root directory, you should only see what\'s in the _**batchmail**_ user\'s home directory
+
+7d\. For good measure check that the _**batchmail**_ user does not have ssh access
+```{r, engine='bash', count_lines}
+ssh -o IdentityFile=batchmail.pem batchmail@ec2-52-62-203-116.ap-southeast-2.compute.amazonaws.com
+``` 
+
+8\. Additionally, you may want to restrict write access to a certain directory in the _**batchmail**_ user\'s home directory. Let's say you only want the _**batchmail**_ user to only be able to write to _**/home/batchmail/ftp/incoming**_ directory. 
+
+8a\. Quit out of your sftp session and ssh back in as the _**ubuntu**_ admin user. Now change permissions:-
+
+```{r, engine='bash', count_lines}
+sudo chown -R root:root /home/batchmail
+sudo chmod -R 755 /home/batchmail
+sudo chown batchmail:batchmail /home/batchmail/ftp/incoming  
+```
+Exit out of the session and sftp back as the _**batchmail**_ user. Try to upload a file to the various directories. 
+
+8b\. Try to shh in as the _**batchmail**_ user (you should not be allowed to.)
+
+![screen snapshot](https://github.com/CodeforAustralia/vhs/blob/master/public/blog/images/blog-001-006.png)
 
 
+
+  
 
 
