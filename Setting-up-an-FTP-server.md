@@ -126,7 +126,7 @@ sudo mv batchmail.pub .ssh/authorized_keys
 sudo chmod 700 .ssh
 sudo chmod 600 .ssh/authorized_keys
 sudo chown batchmail:batchmail .ssh
-sudo chown batchmail:batchmail .ssh/authorized_keys`
+sudo chown batchmail:batchmail .ssh/authorized_keys
 
 # Now move the private key to somewhere where you can download it
 sudo mv batchmail /home/ubuntu/batchmail.pem
@@ -134,7 +134,7 @@ sudo mv batchmail /home/ubuntu/batchmail.pem
 
 5c\. Delete the password for the _**batchmail**_ user
 ```{r, engine='bash', count_lines}
-passwd -d batchmail2
+passwd -d batchmail
 ```
 
 6\. Download the private key and try to sftp in as the _**batchmail**_ user:-
