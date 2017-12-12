@@ -17,6 +17,9 @@ The recommended technical stack is:
     <li>Laravel - see <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation instructions</li>
 </ul>
 
+### API Credentials
+You will need to give the API credentials for <a href="https://www.twilio.com" target="_blank">Twilio</a> and <<a href="https://www.mailgun.com" target="_blank"/>Mailgun</a> in the _.env_ file.
+
 ### To Generate Data
 <b>In order to seed the database with some initial data</b>, you will need to run:-
 ```
@@ -50,7 +53,6 @@ The first user generated will be an administrator with the login credentials:-
 ```diff
 - It is IMPORTANT to immediately change the admin user login details!
 ```
-<span style="color:red;">It is IMPORTANT to immediately change the admin user login details!</span>
 
 ### Notes for the Email Notification
 
@@ -59,8 +61,7 @@ http://YOURAPPURL/notification
 
 The notification will be sent to the logged in user.
 
-### API Credentials
-You may edit the API credentials for TWILIO and Mailgun in the .env file.
+
 
 ### Team
 ********************
