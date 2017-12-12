@@ -65,11 +65,11 @@ The notification will be sent to the logged in user.
 
 #### Email Notifications 
 
-Laravel has a built in function called `notifiable` which was used for email notification. Reference link: https://laravel.com/docs/5.5/notifications
+Laravel has a built in function called `notifiable` which was used for email notification. Reference link  <a href="https://laravel.com/docs/5.5/notifications " target="_blank">https://laravel.com/docs/5.5/notifications</a>
 
 #### Twilio API Integration
 
-For Twilio API, the Composer package Aloha/Twilio  was used. See the reference: <a href="https://github.com/aloha/laravel-twilio" target="_blank"https://github.com/aloha/laravel-twilio</a>
+For Twilio API, the Composer package Aloha/Twilio  was used. Reference link <a href="https://github.com/aloha/laravel-twilio" target="_blank">https://github.com/aloha/laravel-twilio</a>
 
 
 ### Team
