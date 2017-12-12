@@ -9,12 +9,12 @@ Laravel 5.4
 To run your own version of this web application, install it on a LAMP or LEMP (Linux, nginx, MySQL and PHP) stack. Familiarity with Laravel 5.4+ is required.
 
 The recommended technical stack is:
-<ul>
+<ul type="square">
     <li>Apache / nginx</li>
     <li>PHP 7+</li>
     <li>MySQL 5.6+</li>
     <li>Composer</li>
-    <li>Laravel - see <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation notes.</li>
+    <li>Laravel - see <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation instructions.</li>
 </ul>
 
 ### To Generate Data
