@@ -18,7 +18,7 @@ The recommended technical stack is:
 </ul>
 
 ### API Credentials
-You will need to give the API credentials for <a href="https://www.twilio.com" target="_blank">Twilio</a> and <a href="https://www.mailgun.com" target="_blank"/>Mailgun</a> in the _.env_ file.
+You will need to give the API credentials for <a href="https://www.twilio.com" target="_blank">Twilio</a> and <a href="https://www.mailgun.com" target="_blank">Mailgun</a> in the _.env_ file.
 
 ### To Generate Data
 <b>In order to seed the database with some initial data</b>, you will need to run:-
