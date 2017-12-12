@@ -39,12 +39,14 @@ Now if you do not have any users in the system yet, you may need to re-run the l
 php artisan db:seed --class=UserServicesTableSeeder
 ```
 
-To generate new users, go to the following URL <a href="">https://<your instance>/database</a>. This will generate up to 10 users with user addresses (with random postcodes and related suburbs.)
+To generate new users, go to the following URL <a href="">https://&lt;your instance&gt;/database</a>. This will generate up to 10 users with user addresses (with random postcodes and related suburbs.)
 
-The first user generated will be an administrator with the login credentials:-
-E-mail : test@test.com.au
-Password: TestPassword
-
+The first user generated will be an administrator with the login credentials:-<br/>
+E-mail : test@test.com.au<br/>
+Password: TestPassword<br/>
+```diff
+- It is IMPORTANT to immediately change the admin user login details!
+```
 <span style="color:orange;">It is IMPORTANT to immediately change the admin user login details!</span>
 
 
