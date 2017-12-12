@@ -1,13 +1,12 @@
-********************
-###  Housing Services Victoria Project
-********************
+#  Housing Services Victoria Project
+
 [![Travis](https://travis-ci.org/CodeforAustralia/vhs.svg?branch=master)]() <img src="https://img.shields.io/badge/license-GPL-yellowgreen.svg">
 
 ### Built With
 Laravel 5.4
 
 ### Requirements
-To run your own version of this web application, install it on a LAMP or LEMP (Linux, nginx, MySQL and PHP) stack. Familiarity with Laravel 5.4+ is recommended.
+To run your own version of this web application, install it on a LAMP or LEMP (Linux, nginx, MySQL and PHP) stack. Familiarity with Laravel 5.4+ is required.
 
 The recommended technical stack is:
 <ul>
