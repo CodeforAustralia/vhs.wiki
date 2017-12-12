@@ -43,7 +43,7 @@ php artisan db:seed --class=UserServicesTableSeeder
 ```
 
 <b>To generate new users</b>, go to the following URL<br/> 
-<a href="">https://&lt;your instance&gt;/database</a>. 
+<a href="">https://&lt;your instance&gt;/database</a><br/>  
 This will generate up to 10 users with user addresses (with random postcodes and related suburbs.)
 
 The first user generated will be an administrator with the login credentials:-
@@ -60,7 +60,7 @@ The first user generated will be an administrator with the login credentials:-
 ***
 
 To receive sample SMS and email notification go to the following URL<br/>
-<a href="">https://&lt;your instance&gt;/notification</a>
+<a href="">https://&lt;your instance&gt;/notification</a><br/> 
 The notification will be sent to the logged in user.
 
 
