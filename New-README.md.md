@@ -43,7 +43,7 @@ php artisan db:seed --class=UserServicesTableSeeder
 ```
 
 <b>To generate new users</b>, go to the following URL<br/> 
-<a href="">https://&lt;your instance&gt;/database</a><br/>This will generate up to 10 users with user addresses (with random postcodes and related suburbs.)
+<a href="">https://&lt;your instance&gt;/database</a>.<br/>This will generate up to 10 users with user addresses (with random postcodes and related suburbs.)
 
 The first user generated will be an administrator with the login credentials:-
 <ul type="none">
@@ -60,7 +60,7 @@ The first user generated will be an administrator with the login credentials:-
 
 #### To Receive Notification
 To receive sample SMS and email notification go to the following URL<br/>
-<a href="">https://&lt;your instance&gt;/notification</a><br/> 
+<a href="">https://&lt;your instance&gt;/notification</a>.<br/> 
 The notification will be sent to the logged in user.
 
 #### Email Notifications 
@@ -89,7 +89,6 @@ A number of FOSS (Free and Open Source) libraries have been used.
    <li>jQuery 3.2.1 - <a href="https://getbootstrap.com/docs/3.3/getting-started/#license-faqs" target="_blank">MIT license</a></li>
    <li>Bootstrap 3.3.7 - <a href="https://github.com/necolas/normalize.css/blob/master/LICENSE.md" target="_blank">MIT license</a></li>
    <li><a href="https://github.com/legalthings/pdf.js-viewer" target="_blank">PDF.js</a> which is a built of pdf.js 1.7.354 - <a href="https://github.com/mozilla/pdf.js/blob/master/LICENSE" target="_blank">Apache 2.0 License</a></li>
-
 </ul>
 
 
