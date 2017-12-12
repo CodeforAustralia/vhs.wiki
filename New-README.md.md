@@ -18,7 +18,7 @@ The recommended technical stack is:
 </ul>
 
 ### To Generate Data
-In order to seed the database with some initial data, you will need to run:-
+<b>In order to seed the database with some initial data</b>, you will need to run:-
 ```
 composer dump-autoload
 php artisan db:seed
