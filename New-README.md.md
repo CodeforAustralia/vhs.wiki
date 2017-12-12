@@ -58,13 +58,22 @@ The first user generated will be an administrator with the login credentials:-
 ### Notes on Notifications
 ***
 
+#### To Receive Notification
 To receive sample SMS and email notification go to the following URL<br/>
 <a href="">https://&lt;your instance&gt;/notification</a><br/> 
 The notification will be sent to the logged in user.
 
+#### Email Notifications 
+
+Laravel has a built in function called `notifiable` which was used for email notification. Reference link: https://laravel.com/docs/5.5/notifications
+
+#### Twilio API Integration
+
+For Twilio API, the Composer package Aloha/Twilio  was used. See the reference: <a href="https://github.com/aloha/laravel-twilio" target="_blank"https://github.com/aloha/laravel-twilio</a>
+
 
 ### Team
-********************
+***
 <ul>
     <li>Tatiana Lenz</li>
     <li>Teresa Villanueva</li>
@@ -72,7 +81,7 @@ The notification will be sent to the logged in user.
 </ul>
 
 ### Acknowledgement
-********************
+***
 
 A number of FOSS (Free and Open Source) libraries have been used.
 <ul>
