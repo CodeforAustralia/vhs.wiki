@@ -54,13 +54,11 @@ The first user generated will be an administrator with the login credentials:-
 - It is IMPORTANT to immediately change the admin user login details!
 ```
 
-### Notes for the Email Notification
+### Notes on Notifications
+***
 
-The notification will work when you go to
-http://YOURAPPURL/notification
-
+To receive sample SMS and email notification go to the following URL <a href="">https://&lt;your instance&gt;/notification</a>
 The notification will be sent to the logged in user.
-
 
 
 ### Team
