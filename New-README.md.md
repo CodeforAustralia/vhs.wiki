@@ -52,6 +52,7 @@ The first user generated will be an administrator with the login credentials:-
 <li>Password: TestPassword</li>
 </ul>
 
+(&#x1F34F;) Blah blah
 ```diff
 - It is IMPORTANT to immediately change the admin user login details!
 ```
