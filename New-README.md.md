@@ -17,8 +17,7 @@ The recommended technical stack is:
     <li>Laravel - see <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation instructions</li>
 </ul>
 
-### Generate Data
-********************
+### To Generate Data
 In order to seed the database with some initial data, you will need to run:-
 ```
 composer dump-autoload
@@ -40,12 +39,14 @@ Now if you do not have any users in the system yet, you may need to re-run the l
 php artisan db:seed --class=UserServicesTableSeeder
 ```
 
-If you haven't had data, go to /database to generate, it will generate up to 10 users with corresponding user address.
-The funtion will select a random Postcode and will also select a random suburb that is related to the postcode.
+To generate new users, go to the following URL <a href="">https://<your instance>/database</a>. This will generate up to 10 users with user addresses (with random postcodes and related suburbs.)
 
---
-IMPORTANT - Change admin login details!!!
---
+The first user generated will be an administrator with the login credentials:-
+E-mail : test@test.com.au
+Password: TestPassword
+
+<span style="color:orange;">It is IMPORTANT to immediately change the admin user login details!</span>
+
 
 Admin user is added in the generation of users
 E-mail Address: test@test.com.au
