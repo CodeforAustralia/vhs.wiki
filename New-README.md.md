@@ -19,13 +19,13 @@ The recommended technical stack is:
 
 ### Generate Data
 ********************
-In order to seed the database with some initial data, you will need to run:
+In order to seed the database with some initial data, you will need to run:-
 ```
 composer dump-autoload
 php artisan db:seed
 ```
 
-This command will:-
+This command will
 <ul type="square">
     <li>create a list of all Victorian postcodes and suburbs</li>
     <li>create a list of correspondence templates</li>
@@ -34,6 +34,11 @@ This command will:-
     <li>assign the services to existing users</li>
 </ul>
 
+Now if you do not have any users in the system yet, you may need to re-run the last step after you have entered or generated some users. The command to do that would be:-
+
+```
+php artisan db:seed --class=UsersTableSeeder
+```
 
 If you haven't had data, go to /database to generate, it will generate up to 10 users with corresponding user address.
 The funtion will select a random Postcode and will also select a random suburb that is related to the postcode.
