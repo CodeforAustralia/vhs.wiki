@@ -66,11 +66,11 @@ The notification will be sent to the logged in user.
 
 #### Email Notifications 
 
-Laravel has a built-in `notifiable` trait ( for an explanation of PHP traits see <a href="http://php.net/manual/en/language.oop5.traits.php" target="_blank">http://php.net/manual/en/language.oop5.traits.php</a>) which was used for email notification. For further reference see <a href="https://laravel.com/docs/5.5/notifications" target="_blank">https://laravel.com/docs/5.5/notifications</a>
+Laravel has a built-in `notifiable` trait ( for an explanation of PHP traits see <a href="http://php.net/manual/en/language.oop5.traits.php" target="_blank">http://php.net/manual/en/language.oop5.traits.php</a>) which was used for email notification. For further reference see <a href="https://laravel.com/docs/5.5/notifications" target="_blank">https://laravel.com/docs/5.5/notifications</a>.
 
 #### Twilio API Integration
 
-For Twilio API, the Composer package Aloha/Twilio  was used. For further reference see <a href="https://github.com/aloha/laravel-twilio" target="_blank">https://github.com/aloha/laravel-twilio</a>
+For Twilio API, the Composer package Aloha/Twilio  was used. For further reference see <a href="https://github.com/aloha/laravel-twilio" target="_blank">https://github.com/aloha/laravel-twilio</a>.
 
 
 ### Team
