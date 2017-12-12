@@ -14,7 +14,7 @@ The recommended technical stack is:
     <li>PHP 7+</li>
     <li>MySQL 5.6+</li>
     <li>Composer</li>
-    <li>Laravel. See <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for server requirements.</li>
+    <li>Laravel. See <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation notes.</li>
 </ul>
 
 ### To Generate Data
