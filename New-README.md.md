@@ -37,7 +37,7 @@ This command will
 Now if you do not have any users in the system yet, you may need to re-run the last step after you have entered or generated some users. The command to do that would be:-
 
 ```
-php artisan db:seed --class=UsersTableSeeder
+php artisan db:seed --class=UserServicesTableSeeder
 ```
 
 If you haven't had data, go to /database to generate, it will generate up to 10 users with corresponding user address.
