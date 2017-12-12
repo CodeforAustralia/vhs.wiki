@@ -19,14 +19,20 @@ The recommended technical stack is:
 
 ### Generate Data
 ********************
-In order to seed the database with some initial data you will need to run:
+In order to seed the database with some initial data, you will need to run:
 ```
 composer dump-autoload
 php artisan db:seed
 ```
 
-This command will add all the postcodes of victoria as well as suburbs.
-Postcode has a one to many relationship with Suburb.
+This command will:-
+<ul type="square">
+    <li>create a list of all Victorian postcodes and suburbs</li>
+    <li>create a list of correspondence templates</li>
+    <li>create a list of some sample services (that the Department may provide, at this point they are fictional)</li>
+    <li>assign the services to existing users</li>
+</ul>
+
 
 If you haven't had data, go to /database to generate, it will generate up to 10 users with corresponding user address.
 The funtion will select a random Postcode and will also select a random suburb that is related to the postcode.
