@@ -45,17 +45,11 @@ The first user generated will be an administrator with the login credentials:-<b
 E-mail : test@test.com.au<br/>
 Password: TestPassword<br/>
 ```diff
-- It is IMPORTANT to immediately change the admin user login details!
+It is IMPORTANT to immediately change the admin user login details!
 ```
 <span style="color:orange;">It is IMPORTANT to immediately change the admin user login details!</span>
 
-
-Admin user is added in the generation of users
-E-mail Address: test@test.com.au
-Password: TestPassword
-
 ### Notes for the Email Notification
-********************
 
 The notification will work when you go to
 http://YOURAPPURL/notification
