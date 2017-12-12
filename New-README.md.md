@@ -45,9 +45,12 @@ The first user generated will be an administrator with the login credentials:-<b
 E-mail : test@test.com.au<br/>
 Password: TestPassword<br/>
 ```diff
-It is IMPORTANT to immediately change the admin user login details!
+- It is IMPORTANT to immediately change the admin user login details!
+* It is IMPORTANT to immediately change the admin user login details!
+- It is IMPORTANT to immediately change the admin user login details!
+# It is IMPORTANT to immediately change the admin user login details!
 ```
-<span style="color:orange;">It is IMPORTANT to immediately change the admin user login details!</span>
+<span style="color:red;">It is IMPORTANT to immediately change the admin user login details!</span>
 
 ### Notes for the Email Notification
 
