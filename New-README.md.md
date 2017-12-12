@@ -1,26 +1,21 @@
 ********************
-Housing Services Victoria Project
+###  Housing Services Victoria Project
 ********************
 [![Travis](https://travis-ci.org/CodeforAustralia/vhs.svg?branch=master)]() <img src="https://img.shields.io/badge/license-GPL-yellowgreen.svg">
 
 ### Built With
-********************
-<ul>
-    <li>Laravel 5.4</li>
-    <li>Bootstrap v4</li>
-</ul>
+Laravel 5.4
 
 ### Requirements
-********************
-To run your own version of this Web App, familiarity with Laravel 5.4+ is recommended.
+To run your own version of this web application, install it on a LAMP or LEMP (Linux, nginx, MySQL and PHP) stack. Familiarity with Laravel 5.4+ is recommended.
 
-Recommended technologies setup:
+The recommended technical stack is:
 <ul>
-    <li>Apache / Nginx</li>
+    <li>Apache / nginx</li>
     <li>PHP 7+</li>
     <li>MySQL 5.6+</li>
     <li>Composer</li>
-    <li>Laravel Server Requirements: (<a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a>)</li>
+    <li>Laravel. See (<a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a>) for server requirements.</li>
 </ul>
 
 ### To Generate Data
