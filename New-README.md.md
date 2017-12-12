@@ -65,7 +65,7 @@ The notification will be sent to the logged in user.
 
 #### Email Notifications 
 
-Laravel has a built in function called `notifiable` which was used for email notification. Reference link  <a href="https://laravel.com/docs/5.5/notifications " target="_blank">https://laravel.com/docs/5.5/notifications</a>
+Laravel has a built-in `notifiable` class facade which was used for email notification. Reference link  <a href="https://laravel.com/docs/5.5/notifications " target="_blank">https://laravel.com/docs/5.5/notifications</a>
 
 #### Twilio API Integration
 
