@@ -14,12 +14,12 @@ The recommended technical stack is:
     <li>PHP 7+</li>
     <li>MySQL 5.6+</li>
     <li>Composer</li>
-    <li>Laravel - see <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation instructions.</li>
+    <li>Laravel - see <a href="https://laravel.com/docs/5.4/installation" target="_blank">https://laravel.com/docs/5.4/installation</a> for more detailed installation instructions</li>
 </ul>
 
-### To Generate Data
+### Generate Data
 ********************
-You will need to run:
+In order to seed the database with some initial data you will need to run:
 ```
 composer dump-autoload
 php artisan db:seed
