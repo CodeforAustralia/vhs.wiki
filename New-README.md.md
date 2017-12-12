@@ -32,7 +32,7 @@ This command will
     <li>create a list of all Victorian postcodes and suburbs</li>
     <li>create a list of correspondence templates</li>
     <li>create a list of some sample services<br/> 
-(At this point the services are fictional)</li>
+(at this point the services are fictional)</li>
     <li>assign the services to existing users</li>
 </ul>
 
