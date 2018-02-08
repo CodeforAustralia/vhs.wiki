@@ -215,7 +215,7 @@ sudo chown batchmail:batchmail /home/batchmail/ftp/incoming
 ```
 Exit out of the session and sftp back as the _**batchmail**_ user. Try to upload a file to the various directories. 
 
-8b\. Try to shh in as the _**batchmail**_ user (you should not be allowed to.)
+8b\. Try to ssh in as the _**batchmail**_ user (you should not be allowed to.)
 
 ![screen snapshot](https://github.com/CodeforAustralia/vhs/blob/master/public/blog/images/blog-001-006.png)
 
